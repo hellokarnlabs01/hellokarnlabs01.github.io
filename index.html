@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>کارن لب | طراحی سایت حرفه‌ای</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { vazir: ['Vazirmatn', 'sans-serif'] },
+                    colors: {
+                        primary: {
+                            50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d',
+                            400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309',
+                            800: '#92400e', 900: '#78350f',
+                        },
+                        light: {
+                            50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1',
+                            400: '#94a3b8', 500: '#64748b', 600: '#475569', 700: '#334155',
+                            800: '#1e293b', 900: '#0f172a', 950: '#020617',
+                        },
+                        bg: {
+                            light: '#f9fafb',
+                            card: '#ffffff',
+                            section: '#f3f4f6',
+                        },
+                        text: {
+                            primary: '#1f2937',
+                            secondary: '#4b5563',
+                            muted: '#6b7280',
+                        }
+                    },
+                    animation: {
+                        float: 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 2s infinite',
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                        gradient: 'gradient 8s ease infinite',
+                        morph: 'morph 8s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(2deg)' },
+                        },
+                        gradient: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                            '100%': { backgroundPosition: '0% 50%' },
+                        },
+                        morph: {
+                            '0%, 100%': { borderRadius: '60% 40% 30% 70%/60% 30% 70% 40%' },
+                            '50%': { borderRadius: '30% 60% 70% 40%/50% 60% 30% 60%' },
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #f9fafb !important;
+            color: #1f2937 !important;
+        }
+        .cursor, .cursor-follower { display: none; }
+        body { cursor: default; }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+            background-size: 200% 200%;
+        }
+        .glow-text {
+            text-shadow: 0 0 10px rgba(245, 158, 11, 0.2), 0 0 20px rgba(245, 158, 11, 0.1);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #e5e7eb; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #f59e0b, #d97706); border-radius: 10px; }
+        html { scroll-behavior: smooth; }
+
+        .hover-lift:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px -12px rgba(245, 158, 11, 0.2);
+        }
+        .shimmer::before {
+            background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+        }
+        
+        /* ===== منوی کشویی (Dropdown) برای حالت روشن ===== */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            min-width: 220px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 16px;
+            padding: 8px 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        .dropdown:hover .dropdown-menu,
+        .dropdown-menu:hover {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 8px 20px;
+            color: #4b5563;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-right: 2px solid transparent;
+        }
+        .dropdown-menu a:hover {
+            background: rgba(245, 158, 11, 0.06);
+            color: #d97706;
+            border-right-color: #f59e0b;
+        }
+        .dropdown-menu .sub-title {
+            font-size: 11px;
+            color: #9ca3af;
+            padding: 6px 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            margin-bottom: 4px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .particle { background: #f59e0b; opacity: 0.2; }
+        .fixed .absolute { opacity: 0.1; }
+        .bg-dark-950 { background-color: #f9fafb !important; }
+        .bg-dark-900\/50 { background-color: rgba(243, 244, 246, 0.8) !important; }
+        .border-dark-700\/50 { border-color: rgba(209, 213, 219, 0.5) !important; }
+        .border-dark-800 { border-color: #e5e7eb !important; }
+        .bg-dark-800\/50 { background-color: rgba(243, 244, 246, 0.6) !important; }
+        .text-gray-400 { color: #6b7280 !important; }
+        .text-gray-300 { color: #4b5563 !important; }
+        .text-gray-500 { color: #6b7280 !important; }
+        .text-gray-600 { color: #4b5563 !important; }
+        .hover\:text-primary-400:hover { color: #d97706 !important; }
+        .tilt-card {
+            background: #ffffff !important;
+            border-color: rgba(209, 213, 219, 0.4) !important;
+        }
+        .tilt-card:hover {
+            border-color: #f59e0b !important;
+        }
+        nav.glass-effect {
+            background: rgba(255, 255, 255, 0.85) !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .glass-effect.text-white {
+            color: #1f2937 !important;
+        }
+        .glass-effect.text-white:hover {
+            background: rgba(0, 0, 0, 0.04) !important;
+        }
+        .bg-dark-950 { background: #f9fafb; }
+        #services, #contact { background: #f3f4f6 !important; }
+        #blog { background: #ffffff !important; }
+        footer { background: #ffffff !important; border-top: 1px solid #e5e7eb; }
+        .fixed .absolute { opacity: 0.08; }
+        .bg-dark-800\/50 { background: rgba(243, 244, 246, 0.7) !important; }
+        nav a {
+            color: #4b5563 !important;
+        }
+        nav a:hover {
+            color: #d97706 !important;
+        }
+        nav a .text-gray-300 {
+            color: #4b5563 !important;
+        }
+        nav a .text-gray-300:hover {
+            color: #d97706 !important;
+        }
+        nav .fa-chevron-down {
+            color: #9ca3af !important;
+        }
+        nav .group:hover .fa-chevron-down {
+            color: #d97706 !important;
+        }
+        [data-aos] {
+            opacity: 0 !important;
+            transition-property: opacity, transform !important;
+        }
+        [data-aos].aos-animate {
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body class="font-vazir bg-bg-light text-text-primary overflow-x-hidden">
+
+    <!-- Floating Particles -->
+    <div class="fixed inset-0 pointer-events-none z-0" id="particles"></div>
+
+    <!-- Animated Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/10 rounded-full filter blur-3xl animate-morph"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full filter blur-3xl animate-morph" style="animation-delay:4s;"></div>
+        <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-purple-500/10 rounded-full filter blur-3xl animate-spin-slow"></div>
+    </div>
+
+    <!-- ===== ROOT APP ===== -->
+    <div id="app"></div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="site-footer" class="bg-white border-t border-gray-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 items-center">
+                <div data-aos="fade-right">
+                    <div class="flex items-center space-x-2 rtl:space-x-reverse mb-6 group cursor-pointer">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary-400 to-primary-600 rounded-xl flex items-center justify-center transform group-hover:rotate-12 transition-all duration-300">
+                            <i class="fas fa-code text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-black group-hover:scale-105 transition-transform duration-300 text-text-primary">کارن<span class="text-primary-400">.</span>لب</span>
+                    </div>
+                    <p class="text-text-secondary text-lg leading-relaxed" id="footer-desc"></p>
+                    <p class="text-text-muted text-sm mt-4" id="footer-phone"></p>
+                    <p class="text-text-muted text-sm" id="footer-email"></p>
+                </div>
+
+                <div class="text-center" data-aos="fade-up">
+                    <div class="flex justify-center space-x-4 rtl:space-x-reverse" id="social-links"></div>
+                </div>
+
+                <div class="text-left md:text-right" data-aos="fade-left">
+                    <p class="text-text-secondary text-lg" id="footer-copy"></p>
+                    <p class="text-text-muted text-sm mt-2">تمامی حقوق محفوظ است</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // ============================================================
+        // 1. دیتای JSON (همه محتوای سایت) - بر اساس فایل تنظیمات شما
+        // ============================================================
+        const siteData = {
+            "navbar": {
+                "logo": {
+                    "icon": "fa-code",
+                    "text": "کارن",
+                    "highlight": "لبز",
+                    "badge": true
+                },
+                "menu": [
+                    {
+                        "label": "سئو",
+                        "href": "#services",
+                        "dropdown": true,
+                        "dropdownItems": [
+                            {
+                                "title": "سئو",
+                                "items": [
+                                    "پایه",
+                                    "ماهانه",
+                                    "پیشرفته"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "label": "تماس با ما",
+                        "href": "#contact",
+                        "dropdown": false
+                    },
+                    {
+                        "label": "وردپرس سفارشی",
+                        "href": "#",
+                        "dropdown": true,
+                        "dropdownItems": [
+                            {
+                                "title": "وردپرس سفارشی",
+                                "items": [
+                                    "اقتصادی",
+                                    "پیشرفته",
+                                    "پرمیوم"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "label": "برنامه‌نویسی اختصاصی",
+                        "href": "#",
+                        "dropdown": true,
+                        "dropdownItems": [
+                            {
+                                "title": "برنامه‌نویسی اختصاصی",
+                                "items": [
+                                    "استاندارد",
+                                    "سفارشی پیشرفته",
+                                    "سفارشی پرمیوم"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "hero": {
+                "badge": {
+                    "icon": "fa-sparkles",
+                    "text": "آینده وب همینجاست"
+                },
+                "title": {
+                    "part1": "ما",
+                    "highlight": "معجزه",
+                    "part2": "می‌سازیم"
+                },
+                "subtitle": {
+                    "text": "طراحی و توسعه وبسایت‌های مدرن با جدیدترین تکنولوژی‌ها",
+                    "highlight1": "وردپرس حرفه‌ای",
+                    "highlight2": "برنامه‌نویسی اختصاصی"
+                },
+                "buttons": [
+                    {
+                        "text": "مشاهده خدمات",
+                        "href": "#services",
+                        "primary": true,
+                        "icon": "fa-arrow-left"
+                    },
+                    {
+                        "text": "مشاوره رایگان",
+                        "href": "#contact",
+                        "primary": false,
+                        "icon": "fa-play"
+                    }
+                ],
+                "stats": [
+                    { "number": "۱۵۰+", "label": "پروژه موفق" },
+                    { "number": "۸+", "label": "سال تجربه" },
+                    { "number": "۹۸٪", "label": "رضایت مشتری" },
+                    { "number": "۲۴/۷", "label": "پشتیبانی" }
+                ]
+            },
+            "services": {
+                "badge": {
+                    "icon": "fa-crown",
+                    "text": "خدمات ویژه"
+                },
+                "title": {
+                    "highlight": "راه‌حل‌های",
+                    "text": "جادویی ما"
+                },
+                "subtitle": "ما فراتر از کدنویسی، تجربه می‌سازیم",
+                "items": [
+                    {
+                        "id": "service-wordpress",
+                        "icon": "fab fa-wordpress",
+                        "iconBg": "from-blue-500/20 to-blue-600/20",
+                        "iconColor": "text-blue-600",
+                        "title": "وردپرس پیشرفته",
+                        "description": "طراحی قالب‌های اختصاصی با کدنویسی حرفه‌ای",
+                        "features": [
+                            "ووکامرس پیشرفته",
+                            "بهینه‌سازی سرعت",
+                            "پنل مدیریت آسان"
+                        ],
+                        "detail": "مناسب برای کسب‌وکارهایی که به دنبال یک وب‌سایت حرفه‌ای هستند",
+                        "badge": "محبوب‌ترین"
+                    },
+                    {
+                        "id": "service-custom",
+                        "icon": "fas fa-code",
+                        "iconBg": "from-primary-500/20 to-primary-600/20",
+                        "iconColor": "text-primary-600",
+                        "title": "برنامه‌نویسی اختصاصی",
+                        "description": "توسعه وب اپلیکیشن‌های پیچیده با Tailwind و Laravel",
+                        "features": [
+                            "Tailwind & Laravel",
+                            "معماری میکروسرویس",
+                            "امنیت بالا"
+                        ],
+                        "detail": "مناسب برای پروژه‌های بزرگ و پیچیده",
+                        "badge": "محبوب‌ترین"
+                    },
+                    {
+                        "id": "service-seo",
+                        "icon": "fas fa-rocket",
+                        "iconBg": "from-green-500/20 to-emerald-500/20",
+                        "iconColor": "text-green-600",
+                        "title": "سئو حرفه‌ای",
+                        "description": "بهینه‌سازی سایت برای موتورهای جستجو",
+                        "features": [
+                            "سئو تکنیکال",
+                            "تحلیل کلمات کلیدی",
+                            "گزارش‌گیری ماهیانه"
+                        ],
+                        "detail": "مناسب برای کسب‌وکارهایی که می‌خواهند در گوگل دیده شوند",
+                        "badge": "محبوب‌ترین"
+                    }
+                ],
+                "cards": [
+                    {
+                        "icon": "fa-paint-brush",
+                        "title": "طراحی سایت",
+                        "description": "طراحی وب‌سایت‌های زیبا، سریع و بهینه",
+                        "tags": ["وردپرس", "واکنش‌گرا", "سئو شده"]
+                    },
+                    {
+                        "icon": "fa-code",
+                        "title": "برنامه‌نویسی اختصاصی",
+                        "description": "توسعه اپلیکیشن‌های وب قدرتمند",
+                        "tags": ["React", "Next.js", "Laravel"]
+                    },
+                    {
+                        "icon": "fa-rocket",
+                        "title": "سئو و بهینه‌سازی",
+                        "description": "رسیدن به صفحه اول گوگل",
+                        "tags": ["سئو تکنیکال", "تولید محتوا", "آنالیز رقبا"]
+                    }
+                ]
+            },
+            "blog": {
+                "badge": {
+                    "icon": "fa-pen-fancy",
+                    "text": "وبلاگ و مقالات"
+                },
+                "title": {
+                    "highlight": "آخرین",
+                    "text": "مقالات و آموزش‌ها"
+                },
+                "subtitle": "دانش و تجربه خود را با شما به اشتراک می‌گذاریم",
+                "items": [
+                    {
+                        "id": "blog-1",
+                        "icon": "fa-code",
+                        "iconBg": "bg-blue-500/20",
+                        "iconColor": "text-blue-600",
+                        "title": "طراحی سایت",
+                        "description": "آموزش جامع طراحی وب‌سایت از صفر تا صد",
+                        "date": "۱۴۰۴/۰۳/۲۵",
+                        "readTime": "۵ دقیقه مطالعه",
+                        "slug": "web-design"
+                    },
+                    {
+                        "id": "blog-2",
+                        "icon": "fa-rocket",
+                        "iconBg": "bg-green-500/20",
+                        "iconColor": "text-green-600",
+                        "title": "سئو",
+                        "description": "بهترین تکنیک‌های بهینه‌سازی سایت",
+                        "date": "۱۴۰۴/۰۳/۱۸",
+                        "readTime": "۷ دقیقه مطالعه",
+                        "slug": "seo"
+                    },
+                    {
+                        "id": "blog-3",
+                        "icon": "fab fa-wordpress",
+                        "iconBg": "bg-purple-500/20",
+                        "iconColor": "text-purple-600",
+                        "title": "وردپرس",
+                        "description": "آموزش حرفه‌ای وردپرس",
+                        "date": "۱۴۰۴/۰۳/۱۰",
+                        "readTime": "۱۰ دقیقه مطالعه",
+                        "slug": "wordpress"
+                    },
+                    {
+                        "id": "blog-4",
+                        "icon": "fab fa-laravel",
+                        "iconBg": "bg-red-500/20",
+                        "iconColor": "text-red-600",
+                        "title": "لاراول",
+                        "description": "توسعه با لاراول",
+                        "date": "۱۴۰۴/۰۳/۰۲",
+                        "readTime": "۱۲ دقیقه مطالعه",
+                        "slug": "laravel"
+                    }
+                ],
+                "cta": {
+                    "text": "مشاهده همه مقالات",
+                    "href": "#"
+                }
+            },
+            "cta": {
+                "icon": "fa-rocket",
+                "title": {
+                    "highlight": "آماده‌اید",
+                    "text": "تا شروع کنیم؟"
+                },
+                "description": "همین امروز با ما تماس بگیرید",
+                "buttons": [
+                    {
+                        "text": "+۹۸۹۹۱۹۴۴۲۰۵۰",
+                        "href": "tel:+989919442050",
+                        "primary": true,
+                        "icon": "fa-phone"
+                    },
+                    {
+                        "text": "hellokarnlabs26@gmail.com",
+                        "href": "mailto:hellokarnlabs26@gmail.com",
+                        "primary": false,
+                        "icon": "fa-envelope"
+                    }
+                ]
+            },
+            "footer": {
+                "description": "طراحی و توسعه وبسایت‌های مدرن با جدیدترین تکنولوژی‌ها",
+                "phone": "📞 +۹۸۹۹۱۹۴۴۲۰۵۰",
+                "email": "✉️ hellokarnlabs26@gmail.com",
+                "social": [
+                    "fa-instagram",
+                    "fa-telegram",
+                    "fa-linkedin",
+                    "fa-github"
+                ],
+                "copyright": "© ۲۰۲۵ کارن لب"
+            }
+        };
+
+        // ============================================================
+        // 2. توابع رندر
+        // ============================================================
+
+        // --- تابع تولید ذرات ---
+        function renderParticles() {
+            const container = document.getElementById('particles');
+            container.innerHTML = '';
+            for (let i = 0; i < 8; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.top = (10 + Math.random() * 80) + '%';
+                p.style.left = (10 + Math.random() * 80) + '%';
+                p.style.animationDelay = (Math.random() * 3) + 's';
+                p.style.width = (2 + Math.random() * 4) + 'px';
+                p.style.height = p.style.width;
+                container.appendChild(p);
+            }
+        }
+
+        // --- تابع تولید نوار ناوبری با پشتیبانی از dropdownItems ---
+        function renderNavbar(data) {
+            const { logo, menu } = data;
+            
+            let menuItemsHTML = '';
+            menu.forEach(item => {
+                if (item.dropdown && item.dropdownItems) {
+                    // ساخت منوی کشویی با ساختار dropdownItems
+                    let sectionsHTML = '';
+                    item.dropdownItems.forEach(section => {
+                        let itemsHTML = section.items.map(sub => `<a href="#">${sub}</a>`).join('');
+                        sectionsHTML += `
+                            <div class="sub-title">${section.title}</div>
+                            ${itemsHTML}
+                        `;
+                    });
+                    
+                    menuItemsHTML += `
+                        <div class="dropdown relative group">
+                            <a href="${item.href}" class="relative group text-text-secondary hover:text-primary-500 transition-colors duration-300 font-medium py-2 flex items-center">
+                                ${item.label}
+                                <i class="fas fa-chevron-down mr-1 text-xs text-text-muted group-hover:text-primary-500 transition-colors"></i>
+                                <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-r from-primary-400 to-primary-600 transition-all duration-500 group-hover:w-full rounded-full"></span>
+                            </a>
+                            <div class="dropdown-menu">${sectionsHTML}</div>
+                        </div>
+                    `;
+                } else {
+                    menuItemsHTML += `
+                        <a href="${item.href}" class="relative group text-text-secondary hover:text-primary-500 transition-colors duration-300 font-medium py-2">
+                            ${item.label}
+                            <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-gradient-to-r from-primary-400 to-primary-600 transition-all duration-500 group-hover:w-full rounded-full"></span>
+                        </a>
+                    `;
+                }
+            });
+
+            return `
+                <nav class="fixed top-0 left-0 right-0 z-50 glass-effect" data-aos="fade-down" data-aos-duration="1000">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex justify-between items-center h-20">
+                            <div class="flex items-center space-x-2 rtl:space-x-reverse group cursor-pointer">
+                                <div class="relative">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-primary-400 to-primary-600 rounded-xl flex items-center justify-center transform group-hover:rotate-12 transition-all duration-300">
+                                        <i class="fas ${logo.icon} text-white text-xl"></i>
+                                    </div>
+                                    ${logo.badge ? '<div class="absolute -top-1 -right-1 w-3 h-3 bg-primary-300 rounded-full animate-ping"></div>' : ''}
+                                </div>
+                                <span class="text-2xl font-black tracking-tight text-text-primary group-hover:scale-105 transition-transform duration-300">
+                                    ${logo.text}<span class="text-primary-400">.</span>${logo.highlight}
+                                </span>
+                            </div>
+                            <div class="hidden md:flex items-center space-x-6 rtl:space-x-reverse">
+                                ${menuItemsHTML}
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            `;
+        }
+
+        // --- تابع تولید هیرو ---
+        function renderHero(data) {
+            const { badge, title, subtitle, buttons, stats } = data;
+            const statsHTML = stats.map(s => `
+                <div class="group cursor-pointer">
+                    <div class="text-4xl font-black gradient-text" data-count="${s.number.replace(/[^0-9]/g, '')}">${s.number}</div>
+                    <div class="text-text-muted text-sm mt-2 group-hover:text-primary-600 transition-colors">${s.label}</div>
+                </div>
+            `).join('');
+
+            const buttonsHTML = buttons.map(b => `
+                <a href="${b.href}" class="magnetic-btn ${b.primary ? 'bg-gradient-to-r from-primary-500 to-primary-600 text-white hover:shadow-2xl hover:shadow-primary-500/30' : 'glass-effect text-text-primary hover:bg-white/60 border border-gray-200'} px-10 py-5 rounded-2xl font-bold text-lg transition-all duration-300 inline-flex items-center justify-center ${b.primary ? 'relative overflow-hidden' : ''}">
+                    ${b.primary ? '<span class="absolute inset-0 shimmer"></span>' : ''}
+                    <span class="relative z-10 flex items-center">
+                        ${b.text}
+                        <i class="fas ${b.icon} mr-3 group-hover:translate-x-2 transition-transform duration-300"></i>
+                    </span>
+                </a>
+            `).join('');
+
+            return `
+                <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-bg-light pt-20">
+                    <div class="absolute inset-0 bg-grid opacity-5"></div>
+                    <div class="absolute top-20 left-10 w-20 h-20 bg-primary-500/20 rounded-full filter blur-xl animate-float"></div>
+                    <div class="absolute bottom-20 right-10 w-32 h-32 bg-blue-500/20 rounded-full filter blur-xl animate-float-delayed"></div>
+
+                    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                        <div class="inline-block mb-8" data-aos="fade-up" data-aos-duration="1000">
+                            <span class="relative inline-flex items-center px-6 py-2 rounded-full text-sm font-medium bg-white/60 backdrop-blur-sm border border-primary-500/30 text-primary-700 overflow-hidden group cursor-pointer">
+                                <span class="absolute inset-0 bg-gradient-to-r from-primary-500/0 via-primary-500/20 to-primary-500/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></span>
+                                <i class="fas ${badge.icon} ml-2 animate-pulse"></i>
+                                <span>${badge.text}</span>
+                            </span>
+                        </div>
+
+                        <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-tight" data-aos="fade-up" data-aos-duration="1500">
+                            <span class="block text-text-primary">${title.part1}</span>
+                            <span class="gradient-text glow-text">${title.highlight}</span>
+                            <span class="block text-text-primary">${title.part2}</span>
+                        </h1>
+
+                        <p class="text-xl md:text-2xl text-text-secondary mb-12 max-w-3xl mx-auto leading-relaxed" data-aos="fade-up" data-aos-duration="1800">
+                            <span class="border-r-2 border-primary-400 pr-2 animate-blink">${subtitle.text}</span>
+                            <br />
+                            <span class="text-primary-600 font-semibold">${subtitle.highlight1}</span> و
+                            <span class="text-primary-600 font-semibold">${subtitle.highlight2}</span>
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row justify-center gap-6" data-aos="fade-up" data-aos-duration="2000">
+                            ${buttonsHTML}
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 max-w-4xl mx-auto" data-aos="fade-up" data-aos-duration="2200">
+                            ${statsHTML}
+                        </div>
+                    </div>
+
+                    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                        <div class="w-6 h-10 border-2 border-primary-400 rounded-full flex justify-center">
+                            <div class="w-1.5 h-3 bg-primary-400 rounded-full mt-2 animate-pulse"></div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // --- تابع تولید بخش خدمات ---
+        function renderServices(data) {
+            const { badge, title, subtitle, items, cards } = data;
+
+            const itemsHTML = items.map((item, index) => {
+                const featuresHTML = item.features.map((f, i) => `
+                    <li class="flex items-center text-text-secondary text-sm group-hover:translate-x-2 transition-transform duration-300" style="transition-delay:${i * 0.1}s;">
+                        <i class="fas fa-check-circle text-green-500 ml-3 text-lg"></i>${f}
+                    </li>
+                `).join('');
+
+                const badgeHTML = item.badge ? `
+                    <div class="absolute -top-4 -left-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white px-6 py-2 rounded-full font-bold text-sm shadow-lg">
+                        <i class="fas fa-fire ml-2"></i>${item.badge}
+                    </div>
+                ` : '';
+
+                return `
+                    <div id="${item.id}" class="tilt-card group glass-card rounded-3xl p-10 border border-gray-200/50 hover:border-primary-500/50 transition-all duration-700 hover-lift relative overflow-hidden" data-aos="${index === 0 ? 'fade-right' : index === 1 ? 'fade-up' : 'fade-left'}" data-aos-duration="${1000 + index * 200}">
+                        ${badgeHTML}
+                        <div class="absolute inset-0 bg-gradient-to-br ${item.iconBg} opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <div class="relative z-10">
+                            <div class="w-20 h-20 bg-gradient-to-br ${item.iconBg} rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                                <i class="${item.icon} text-4xl ${item.iconColor} group-hover:scale-110 transition-transform duration-500"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold mb-4 text-text-primary">${item.title}</h3>
+                            <p class="text-text-secondary text-sm leading-relaxed mb-6 border-r-2 border-primary-500/30 pr-4">${item.description}</p>
+                            <ul class="space-y-3 mb-6">${featuresHTML}</ul>
+                            <div class="bg-gray-50 rounded-2xl p-4 border border-gray-200/50">
+                                <p class="text-text-muted text-xs leading-relaxed">
+                                    <i class="fas fa-info-circle text-primary-500 ml-2"></i>${item.detail}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const cardsHTML = cards.map(card => `
+                <div class="glass-card rounded-2xl p-6 border border-gray-200/50 bg-white/80">
+                    <h4 class="text-lg font-bold mb-3 flex items-center text-text-primary">
+                        <i class="fas ${card.icon} text-primary-500 ml-3"></i>${card.title}
+                    </h4>
+                    <p class="text-text-secondary text-sm leading-relaxed">${card.description}</p>
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        ${card.tags.map(t => `<span class="text-xs bg-gray-100 px-3 py-1 rounded-full text-text-secondary">${t}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            return `
+                <section id="services" class="py-32 relative bg-bg-section">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-20" data-aos="fade-up">
+                            <span class="inline-block px-4 py-1 bg-primary-500/10 border border-primary-500/30 rounded-full text-primary-700 text-sm font-semibold mb-6">
+                                <i class="fas ${badge.icon} ml-2"></i>${badge.text}
+                            </span>
+                            <h2 class="text-5xl md:text-6xl font-black mb-6">
+                                <span class="gradient-text">${title.highlight}</span>
+                                <br />
+                                <span class="text-text-primary">${title.text}</span>
+                            </h2>
+                            <p class="text-text-secondary text-xl max-w-2xl mx-auto">${subtitle}</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-8">${itemsHTML}</div>
+
+                        <div class="mt-16 grid md:grid-cols-3 gap-6" data-aos="fade-up" data-aos-duration="1000">
+                            ${cardsHTML}
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // --- تابع تولید بخش وبلاگ ---
+        function renderBlog(data) {
+            const { badge, title, subtitle, items, cta } = data;
+
+            const itemsHTML = items.map((item, index) => `
+                <div class="glass-card rounded-2xl p-6 border border-gray-200/50 hover:border-primary-500/30 transition-all duration-500 cursor-pointer bg-white/90" data-aos="fade-up" data-aos-duration="${800 + index * 100}" data-aos-delay="${index * 100}">
+                    <div class="w-14 h-14 ${item.iconBg} rounded-xl flex items-center justify-center mb-4">
+                        <i class="${item.icon} text-2xl ${item.iconColor}"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-text-primary">${item.title}</h3>
+                    <p class="text-text-secondary text-sm leading-relaxed mb-4">${item.description}</p>
+                    <div class="flex items-center justify-between text-xs text-text-muted">
+                        <span>${item.date}</span>
+                        <span class="text-primary-600">${item.readTime}</span>
+                    </div>
+                    ${item.slug ? `<div class="text-xs text-gray-400 mt-2"><i class="fas fa-link ml-1"></i>/blog/${item.slug}</div>` : ''}
+                </div>
+            `).join('');
+
+            return `
+                <section id="blog" class="py-32 relative bg-white">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-20" data-aos="fade-up">
+                            <span class="inline-block px-4 py-1 bg-primary-500/10 border border-primary-500/30 rounded-full text-primary-700 text-sm font-semibold mb-6">
+                                <i class="fas ${badge.icon} ml-2"></i>${badge.text}
+                            </span>
+                            <h2 class="text-5xl md:text-6xl font-black mb-6">
+                                <span class="gradient-text">${title.highlight}</span>
+                                <br />
+                                <span class="text-text-primary">${title.text}</span>
+                            </h2>
+                            <p class="text-text-secondary text-xl max-w-2xl mx-auto">${subtitle}</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">${itemsHTML}</div>
+
+                        <div class="text-center mt-12" data-aos="fade-up" data-aos-duration="1000">
+                            <a href="${cta.href}" class="magnetic-btn glass-effect text-text-primary px-8 py-4 rounded-xl font-semibold hover:bg-white/60 transition-all duration-300 inline-flex items-center group border border-gray-200">
+                                <span>${cta.text}</span>
+                                <i class="fas fa-arrow-left mr-3 group-hover:translate-x-2 transition-transform duration-300"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // --- تابع تولید بخش CTA ---
+        function renderCTA(data) {
+            const { icon, title, description, buttons } = data;
+
+            const buttonsHTML = buttons.map(b => `
+                <a href="${b.href}" class="magnetic-btn ${b.primary ? 'bg-gradient-to-r from-primary-500 to-primary-600 text-white hover:shadow-2xl hover:shadow-primary-500/30' : 'glass-effect text-text-primary hover:bg-white/60 border border-gray-200'} px-10 py-5 rounded-2xl font-bold text-lg transition-all duration-300 inline-flex items-center justify-center ${b.primary ? 'relative overflow-hidden' : ''}">
+                    ${b.primary ? '<span class="absolute inset-0 shimmer"></span>' : ''}
+                    <span class="relative z-10 flex items-center">
+                        <i class="fas ${b.icon} ml-3 group-hover:rotate-12 transition-transform duration-300"></i>${b.text}
+                    </span>
+                </a>
+            `).join('');
+
+            return `
+                <section id="contact" class="py-32 relative bg-bg-section">
+                    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="relative" data-aos="zoom-in" data-aos-duration="1000">
+                            <div class="absolute -top-10 left-1/2 transform -translate-x-1/2 w-20 h-20 bg-primary-500/20 rounded-full filter blur-2xl animate-pulse"></div>
+                            <div class="glass-card rounded-3xl p-16 border border-gray-200/50 relative overflow-hidden text-center bg-white/90">
+                                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-transparent via-primary-500 to-transparent"></div>
+                                <div class="absolute top-20 left-20 w-40 h-40 bg-primary-500/10 rounded-full filter blur-3xl animate-float-slow"></div>
+                                <div class="absolute bottom-20 right-20 w-40 h-40 bg-blue-500/10 rounded-full filter blur-3xl animate-float-delayed"></div>
+                                <div class="relative z-10">
+                                    <i class="fas ${icon} text-6xl text-primary-500 mb-8 animate-bounce"></i>
+                                    <h2 class="text-4xl md:text-5xl font-black mb-8">
+                                        <span class="gradient-text">${title.highlight}</span>
+                                        <br />
+                                        <span class="text-text-primary">${title.text}</span>
+                                    </h2>
+                                    <p class="text-text-secondary text-xl mb-10 max-w-2xl mx-auto leading-relaxed">${description}</p>
+                                    <div class="flex flex-col sm:flex-row justify-center gap-6">${buttonsHTML}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // ============================================================
+        // 3. رندر کل صفحه
+        // ============================================================
+        function renderPage() {
+            const app = document.getElementById('app');
+            const navbarHTML = renderNavbar(siteData.navbar);
+            const heroHTML = renderHero(siteData.hero);
+            const servicesHTML = renderServices(siteData.services);
+            const blogHTML = renderBlog(siteData.blog);
+            const ctaHTML = renderCTA(siteData.cta);
+
+            app.innerHTML = navbarHTML + heroHTML + servicesHTML + blogHTML + ctaHTML;
+
+            // تنظیم فوتر از دیتا
+            document.getElementById('footer-desc').textContent = siteData.footer.description;
+            document.getElementById('footer-phone').textContent = siteData.footer.phone;
+            document.getElementById('footer-email').textContent = siteData.footer.email;
+            document.getElementById('footer-copy').textContent = siteData.footer.copyright;
+
+            // تنظیم شبکه‌های اجتماعی
+            const socialContainer = document.getElementById('social-links');
+            socialContainer.innerHTML = siteData.footer.social.map(s => `
+                <a href="#" class="magnetic-btn w-14 h-14 glass-effect rounded-2xl flex items-center justify-center text-text-muted hover:text-primary-600 hover:bg-primary-500/10 transition-all duration-300 group border border-gray-200">
+                    <i class="fab ${s} text-xl group-hover:scale-125 transition-transform"></i>
+                </a>
+            `).join('');
+
+            // تولید ذرات
+            renderParticles();
+
+            // راه‌اندازی AOS
+            AOS.init({ duration: 1000, once: false, mirror: true, offset: 50 });
+
+            // راه‌اندازی افکت‌ها پس از رندر
+            setTimeout(() => {
+                initEffects();
+            }, 100);
+        }
+
+        // ============================================================
+        // 4. افکت‌ها و تعاملات
+        // ============================================================
+        function initEffects() {
+            // Tilt
+            document.querySelectorAll('.tilt-card').forEach((card) => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = (y - centerY) / 20;
+                    const rotateY = (centerX - x) / 20;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+                });
+            });
+
+            // Magnetic
+            document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate(0, 0)';
+                });
+            });
+
+            // Parallax
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                document.querySelectorAll('.animate-float, .animate-float-delayed, .animate-float-slow').forEach((el) => {
+                    const speed = el.classList.contains('animate-float-slow') ? 0.3 : el.classList.contains('animate-float-delayed') ? 0.5 : 0.7;
+                    el.style.transform = `translateY(${scrolled * speed}px)`;
+                });
+            });
+
+            // Counter
+            const animateCounter = (element, target) => {
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        element.textContent = target + (element.dataset.suffix || '');
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = Math.floor(current) + (element.dataset.suffix || '');
+                    }
+                }, 30);
+            };
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const counters = entry.target.querySelectorAll('[data-count]');
+                        counters.forEach((counter) => {
+                            const target = parseInt(counter.dataset.count);
+                            if (target && !isNaN(target)) {
+                                animateCounter(counter, target);
+                            }
+                        });
+                        counterObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            document.querySelectorAll('.grid').forEach((grid) => {
+                if (grid.querySelector('[data-count]')) {
+                    counterObserver.observe(grid);
+                }
+            });
+        }
+
+        // ============================================================
+        // 5. اجرا
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', renderPage);
+    </script>
+</body>
+</html>
